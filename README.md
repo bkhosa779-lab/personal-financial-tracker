@@ -1,2 +1,11 @@
-# personal-financial-tracker
-This is an webapp that tracks financial information including expenditure and incomes. Users sign up, log income and expenses in zar, set budgets and see charting of spending by category and over time.
+# Personal Financial Tracker
+
+A full stack app for tracking income, expenses and budgets in ZAR
+
+# Stack
+React
+Python (FAstAPI)
+SQLALchemy
+
+# Status
+Status: in development. See scope.md for the v1 feature list
