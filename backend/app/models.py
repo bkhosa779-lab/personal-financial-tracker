@@ -37,9 +37,9 @@ class Budget(Base):
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"))
     month: Mapped[int] = mapped_column()
     year: Mapped[int] = mapped_column()
-    limit_amount: Mapped[int] = mapped_column(String(255))
+    limit_amount: Mapped[int] = mapped_column()
     
     __table_args__ = (
-        UniqueConstraint("user.id", "category.id", "month", "year"),
+        UniqueConstraint("user_id", "category_id", "month", "year"),
     )
       
