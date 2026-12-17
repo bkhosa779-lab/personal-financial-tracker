@@ -33,13 +33,13 @@ class Transaction(Base):
 class Budget(Base):
     __tablename__ = "budgets"
     id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users_id"))
-    category_id: Mapped[int] = mapped_column(ForeignKey("categories_id"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"))
     month: Mapped[int] = mapped_column()
     year: Mapped[int] = mapped_column()
     limit_amount: Mapped[int] = mapped_column(String(255))
     
     __table_args__ = (
-        UniqueConstraint("user_id", "category_id", "month", "year"),
+        UniqueConstraint("user.id", "category.id", "month", "year"),
     )
       
