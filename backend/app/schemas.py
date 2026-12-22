@@ -12,17 +12,21 @@ class UserRead(BaseModel):
     created_at: datetime.datetime
     model_config = ConfigDict(from_attributes=True)
 
-class CategoriesCreate(BaseModel):
+class CategoryCreate(BaseModel):
     name: str = Field(min_length=1, max_length=255)
 
-class CategoriesRead(BaseModel):
+class CategoryRead(BaseModel):
     id: int
     user_id: int
     name: str
+    created_at: datetime.datetime
     model_config = ConfigDict(from_attributes=True)
 
 class TransactionCreate(BaseModel):
+    category_id: int
+    date: datetime.date
     amount: int
+
     @field_validator("amount")
     @classmethod
     def amount_must_not_be_zero(cls, value: int) -> int:
@@ -45,6 +49,7 @@ class BudgetCreate(BaseModel):
     month: int = Field(ge=1, le=12)
     year: int = Field(ge=1900, le=2100)
     limit_amount: int = Field(gt=0)
+    category_id: int
 
 class BudgetRead(BaseModel):
     id: int
