@@ -22,13 +22,14 @@ class CategoriesRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class TransactionCreate(BaseModel):
+    amount: int
     @field_validator("amount")
     @classmethod
     def amount_must_not_be_zero(cls, value: int) -> int:
         if value == 0:
             raise ValueError("Amount must not be zero")
         return value
-    description: str = Field(str | None, max_length=255)
+    description: str | None = Field(default=None, max_length=255)
 
 
 class TransactionRead(BaseModel):
