@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import select
@@ -6,6 +7,7 @@ from app.database import get_db
 from app.models import User
 from app.schemas import LoginRequest, Token, UserCreate, UserRead
 from app.security import create_access_token, hash_password, verify_password
+from app.dependencies import get_current_user
 
 router = APIRouter(prefix="/api", tags=["auth"])
 
@@ -30,3 +32,7 @@ def login(login_request: LoginRequest, db: Session = Depends(get_db)):
     
     access_token = create_access_token(user.id)
     return Token(access_token=access_token, token_type="bearer")
+
+@router.get("/me", response_model=UserRead)
+def get_me(current_user: User = Depends(get_current_user)):
+    return current_user
