@@ -59,3 +59,11 @@ class BudgetRead(BaseModel):
     year: int
     limit_amount: int
     model_config = ConfigDict(from_attributes=True)
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
