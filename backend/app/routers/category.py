@@ -71,4 +71,3 @@ def delete_category(category:  Category = Depends(get_owned_category), db: Sessi
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Category is in use and cannot be deleted")
     db.delete(category)
     db.commit()
-    return 
